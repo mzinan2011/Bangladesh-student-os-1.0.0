@@ -1,2 +1,53 @@
-# student-os-1.1
-This is not a finished project. Be care full.
+# Student OS 1.0
+
+A light Debian 13 (trixie) + LXQt live/installable system for students in Bangladesh.
+Boots straight to a usable desktop ("try it first"), then installs with the Calamares graphical installer.
+
+**Highlights**: LXQt + Openbox + Kvantum + Papirus · VLC · 7-Zip + LXQt Archiver (right-click *Compress / Extract Here*) ·
+Bangla typing (Avro phonetic, Unijoy, classic Bijoy ANSI with SutonnyMJ) · LibreOffice (Qt) · qpdfview · FeatherPad · QOwnNotes · Firefox ESR ·
+Geany, Python 3, Git, build-essential · offline mini-games to play while installing · `study-mode` focus tool.
+
+## Build it (pick one)
+
+| Way | Command / steps | When to use |
+|-----|-----------------|-------------|
+| **GitHub Actions** (no powerful PC needed) | Push this folder to a GitHub repo → *Actions* tab → *Build Student OS ISO* → *Run workflow* | Easiest, free |
+| **Docker** (any Linux, or Windows with WSL2) | `bash build.sh --docker` | Local build without touching your system |
+| **Debian/Ubuntu machine or VM** | `bash build.sh` | Classic way |
+| **Cubic** (graphical) | see `docs/CUBIC.md` | If you prefer clicking over commands |
+
+Result: `out/student-os-1.0-amd64.hybrid.iso` (+ `SHA256SUMS`). **Always test in a VM first** → `docs/TESTING.md`.
+Needs about 25 GB free disk, 4 GB RAM, internet; first build 30–90 minutes.
+
+## Folder map
+
+```
+auto/                         build options live in auto/config (distribution, bootloaders, boot parameters)
+build.sh                      one-command build: `bash build.sh` (host) or `bash build.sh --docker`
+config/package-lists/         WHAT is installed (one .list.chroot file per topic)
+config/includes.chroot/       FILES copied into the system (/etc, /usr, /etc/skel ...)
+   usr/share/studentos/optional-packages.txt   nice-to-have packages (a missing one only warns)
+config/hooks/live/            SCRIPTS run inside the system while building (fonts, Bijoy, Calamares, branding ...)
+tools/                        make-branding-assets.py (images), apply-to-chroot.sh (Cubic helper)
+.github/workflows/            GitHub Actions: lint + build + release
+docs/                         CUBIC.md, TESTING.md
+```
+
+## The five things you will edit most
+
+1. **Packages** → add a line to a file in `config/package-lists/` (stops the build if the name is wrong) or to
+   `optional-packages.txt` (only warns).
+2. **Fonts** → drop `.ttf` files into `config/includes.chroot/usr/local/share/fonts/truetype/sutonnymj/` (SutonnyMJ)
+   or `.../bengali-extra/` (SolaimanLipi, Nikosh, Kalpurush).
+3. **Look** → `config/includes.chroot/etc/skel/.config/` (panel, theme, icons) and `tools/make-branding-assets.py` (images).
+4. **Blocked sites in Study Mode** → `config/includes.chroot/etc/studentos/study-mode.sites`.
+5. **Your name/URLs** → search the project for `YOUR-USERNAME` and replace it.
+
+## Licences — please read before sharing the ISO publicly
+
+* Debian packages keep their own licences (the ISO also contains non-free firmware).
+* The **Bijoy keyboard maps and SutonnyMJ fonts** are downloaded at build time from
+  <https://github.com/nazdridoy/bijoyLinux>; the files are © Mustafa Jabbar / Ananda Computers and that repository
+  has no licence file. For a private school lab this is usually fine; **before publishing the ISO on the internet,
+  ask the rights holder** or build without the fonts (leave the `sutonnymj` folder empty and remove the font copy from hook 0200).
+* SolaimanLipi / Nikosh / Kalpurush are not bundled: add them yourself after checking each licence.

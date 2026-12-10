@@ -1,0 +1,17 @@
+# live-build working files (generated, never commit these)
+/.build/
+/cache/
+/chroot/
+/binary/
+/config/binary
+/config/bootstrap
+/config/chroot
+/config/common
+/config/source
+/binary.*
+/chroot.*
+/build.log
+/live-image-*
+/out/
+*.iso
+*.iso.sha256

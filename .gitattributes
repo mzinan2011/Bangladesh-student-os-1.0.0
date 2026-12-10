@@ -1,0 +1,5 @@
+# Always use Unix line endings: scripts with Windows (CRLF) endings break inside the Linux build.
+* text=auto eol=lf
+*.png binary
+*.ttf binary
+*.jpg binary
