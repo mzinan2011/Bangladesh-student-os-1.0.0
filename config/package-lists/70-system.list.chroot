@@ -1,0 +1,18 @@
+# Network (Wi-Fi/Ethernet tray icon + connection editor)
+network-manager
+network-manager-gnome
+wpasupplicant
+rfkill
+
+# Sound: PipeWire with PulseAudio compatibility + Qt volume mixer
+pipewire
+pipewire-pulse
+pipewire-alsa
+wireplumber
+libspa-0.2-bluetooth
+alsa-utils
+pavucontrol-qt
+
+# Disks and monitoring
+gparted
+htop

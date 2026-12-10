@@ -1,0 +1,6 @@
+#!/bin/sh
+set -e
+echo "I: [studentos] cleanup"
+apt-get clean
+rm -rf /tmp/* /var/tmp/* 2>/dev/null || true
+# NOTE: /var/lib/apt/lists is kept on purpose; Calamares' package-removal step needs it.

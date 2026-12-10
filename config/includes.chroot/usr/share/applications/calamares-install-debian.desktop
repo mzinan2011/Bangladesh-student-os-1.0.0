@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Install Student OS 1.0
+GenericName=Install Student OS
+Comment=Install Student OS on this computer
+Exec=student-install
+Icon=studentos-install
+Terminal=false
+Categories=Qt;System;
+Keywords=install;installer;calamares;student;
+StartupWMClass=calamares
+StartupNotify=true

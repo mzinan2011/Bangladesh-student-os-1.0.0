@@ -1,0 +1,24 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Study Mode
+GenericName=Focus mode
+Comment=Block or unblock Facebook, Instagram, TikTok, X and Reddit
+Exec=/usr/local/bin/study-mode toggle
+Icon=appointment-soon
+Terminal=false
+Categories=Education;
+Keywords=focus;study;block;distraction;
+Actions=on;off;status;
+
+[Desktop Action on]
+Name=Turn Study Mode ON
+Exec=/usr/local/bin/study-mode on
+
+[Desktop Action off]
+Name=Turn Study Mode OFF
+Exec=/usr/local/bin/study-mode off
+
+[Desktop Action status]
+Name=Show status
+Exec=/usr/local/bin/study-mode status

@@ -1,0 +1,18 @@
+#!/bin/sh
+# Small always-on-top "Play while installing" palette: one button per offline game.
+command -v yad >/dev/null 2>&1 || exit 0
+L=/usr/local/lib/studentos/launch-game
+
+# put the window at the right edge of the screen, away from the installer's side bar
+W=$(xrandr 2>/dev/null | awk '/\*/ {split($1,a,"x"); print a[1]; exit}')
+X=$(( ${W:-1366} - 300 ))
+
+exec yad --title="Mini-Games" --class=studentos-games --name=studentos-games \
+	--geometry="270x330+${X}+70" --on-top --skip-taskbar --no-escape \
+	--window-icon=applications-games --image=applications-games \
+	--text="<b>Play while Student OS installs</b>\n<small>Games work offline.\nClosing a game does not stop the installation.</small>" \
+	--button="  2048:$L 2048" \
+	--button="  Minesweeper:$L mines" \
+	--button="  Solitaire:$L cards" \
+	--button="  Block puzzle (Tetris-style):$L blocks" \
+	--button="Hide window!window-close:0"

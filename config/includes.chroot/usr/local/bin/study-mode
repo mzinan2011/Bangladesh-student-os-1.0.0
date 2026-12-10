@@ -1,0 +1,192 @@
+#!/usr/bin/env bash
+# =============================================================================
+# study-mode - block distracting websites (Student OS)
+#
+#   study-mode              toggle ON <-> OFF
+#   study-mode on           block Facebook, Instagram, TikTok, X/Twitter, Reddit
+#   study-mode on --for 45  ...and switch OFF automatically after 45 minutes
+#   study-mode off          unblock everything
+#   study-mode status       show ON / OFF
+#   study-mode list         show the blocked domains
+#
+# How it works: it adds a clearly marked block to /etc/hosts that points the
+# domains to 0.0.0.0. Nothing else in the file is touched.
+# Extra sites: add one domain per line to /etc/studentos/study-mode.sites
+#
+# Honest limits: this is a self-discipline tool, not parental control. A VPN or a
+# browser with its own DNS-over-HTTPS can bypass it (Student OS turns DoH off in
+# Firefox so it works there).
+# =============================================================================
+set -euo pipefail
+
+VERSION="1.0"
+HOSTS_FILE="${STUDY_MODE_HOSTS_FILE:-/etc/hosts}"      # override only for testing
+EXTRA_SITES_FILE="${STUDY_MODE_EXTRA_FILE:-/etc/studentos/study-mode.sites}"
+BEGIN_MARK="# BEGIN STUDENT-OS STUDY MODE"
+END_MARK="# END STUDENT-OS STUDY MODE"
+TIMER_UNIT="studentos-study-mode-off"
+SELF="$(readlink -f "${BASH_SOURCE[0]}")"
+
+DEFAULT_SITES=(
+	facebook.com www.facebook.com m.facebook.com web.facebook.com
+	fb.com www.fb.com
+	messenger.com www.messenger.com
+	instagram.com www.instagram.com
+	tiktok.com www.tiktok.com m.tiktok.com
+	x.com www.x.com
+	twitter.com www.twitter.com mobile.twitter.com
+	reddit.com www.reddit.com old.reddit.com new.reddit.com
+)
+
+# ---- colours only when printing to a terminal -------------------------------
+if [[ -t 1 ]]; then
+	RED=$'\e[1;31m'; GREEN=$'\e[1;32m'; RESET=$'\e[0m'
+else
+	RED=""; GREEN=""; RESET=""
+fi
+
+usage() { sed -n '2,19p' "$SELF" | sed 's/^# \{0,1\}//'; }
+
+all_sites() {
+	local s
+	for s in "${DEFAULT_SITES[@]}"; do echo "$s"; done
+	if [[ -r "$EXTRA_SITES_FILE" ]]; then
+		# strip comments/blank lines, keep only valid-looking hostnames
+		sed -E 's/#.*//; s/[[:space:]]+//g' "$EXTRA_SITES_FILE" | grep -E '^[A-Za-z0-9.-]+$' || true
+	fi
+}
+
+has_begin() { grep -qxF "$BEGIN_MARK" "$HOSTS_FILE"; }
+has_end()   { grep -qxF "$END_MARK" "$HOSTS_FILE"; }
+
+# stop early if only one of the two markers exists (never guess, never delete half a file)
+check_markers() {
+	local b=0 e=0
+	if has_begin; then b=1; fi
+	if has_end; then e=1; fi
+	if [[ $b -ne $e ]]; then
+		echo "study-mode: markers in $HOSTS_FILE are damaged (only one of BEGIN/END found)." >&2
+		echo "            Fix it by hand, e.g.:  sudo nano $HOSTS_FILE" >&2
+		exit 2
+	fi
+}
+
+is_on() { check_markers; has_begin; }
+
+show_status() {
+	if is_on; then
+		echo "${GREEN}Study Mode: ON${RESET}  - distracting sites are blocked."
+	else
+		echo "${RED}Study Mode: OFF${RESET} - all sites are reachable."
+	fi
+}
+
+notify_user() { # best-effort desktop popup (runs as the normal user)
+	command -v notify-send >/dev/null 2>&1 || return 0
+	[[ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]] || return 0
+	notify-send -i "${2:-appointment-soon}" "Study Mode" "$1" 2>/dev/null || true
+}
+
+# ---- the part that needs root ------------------------------------------------
+strip_block() { # print hosts file without our block
+	awk -v b="$BEGIN_MARK" -v e="$END_MARK" '
+		$0 == b { skip = 1; next }
+		$0 == e { skip = 0; next }
+		!skip   { print }' "$HOSTS_FILE"
+}
+
+flush_dns() {
+	command -v resolvectl >/dev/null 2>&1 && resolvectl flush-caches >/dev/null 2>&1 || true
+	command -v nscd >/dev/null 2>&1 && nscd -i hosts >/dev/null 2>&1 || true
+	return 0
+}
+
+write_hosts() { # $1 = file with the new content
+	local tmp
+	tmp="$(mktemp "${HOSTS_FILE}.studentos.XXXXXX")"
+	cat "$1" > "$tmp"
+	chmod --reference="$HOSTS_FILE" "$tmp"
+	chown --reference="$HOSTS_FILE" "$tmp" 2>/dev/null || true
+	mv -f "$tmp" "$HOSTS_FILE"
+}
+
+apply_on() {
+	local minutes="${1:-}" body site
+	check_markers
+	[[ -e "${HOSTS_FILE}.studentos.bak" ]] || cp -p "$HOSTS_FILE" "${HOSTS_FILE}.studentos.bak"
+	body="$(mktemp)"
+	if has_begin; then strip_block > "$body"; else cat "$HOSTS_FILE" > "$body"; fi
+	{
+		echo "$BEGIN_MARK"
+		echo "# Added by study-mode. Remove with: study-mode off"
+		while IFS= read -r site; do
+			echo "0.0.0.0 $site"
+			echo ":: $site"
+		done < <(all_sites | sort -u)
+		echo "$END_MARK"
+	} >> "$body"
+	write_hosts "$body"; rm -f "$body"
+	flush_dns
+
+	systemctl stop "${TIMER_UNIT}.timer" >/dev/null 2>&1 || true
+	if [[ -n "$minutes" ]]; then
+		systemd-run --quiet --unit="$TIMER_UNIT" --on-active="${minutes}m" "$SELF" _apply off >/dev/null
+	fi
+}
+
+apply_off() {
+	local body
+	check_markers
+	systemctl stop "${TIMER_UNIT}.timer" >/dev/null 2>&1 || true
+	if has_begin; then
+		body="$(mktemp)"; strip_block > "$body"; write_hosts "$body"; rm -f "$body"
+	fi
+	flush_dns
+}
+
+escalate() { # run "_apply ..." as root, politely
+	if [[ $EUID -eq 0 ]]; then "$SELF" _apply "$@"; return; fi
+	if [[ -n "${DISPLAY:-}" ]] && command -v pkexec >/dev/null 2>&1; then
+		pkexec "$SELF" _apply "$@"
+	elif command -v sudo >/dev/null 2>&1; then
+		sudo "$SELF" _apply "$@"
+	else
+		echo "study-mode: need root (install sudo or polkit)." >&2; exit 1
+	fi
+}
+
+# ---- command line --------------------------------------------------------------
+cmd="${1:-toggle}"; shift || true
+
+case "$cmd" in
+	-h|--help|help) usage ;;
+	-V|--version)   echo "study-mode $VERSION" ;;
+	status)         show_status ;;
+	is-on)          is_on ;;               # exit code 0 = ON, 1 = OFF (for scripts)
+	list)           all_sites | sort -u ;;
+	_apply)         # internal: runs as root
+		[[ $EUID -eq 0 ]] || { echo "internal command" >&2; exit 1; }
+		case "${1:-}" in
+			on)  shift; apply_on "${1:-}" ;;
+			off) apply_off ;;
+			*)   exit 1 ;;
+		esac ;;
+	on|off|toggle)
+		minutes=""
+		if [[ "${1:-}" == "--for" ]]; then
+			minutes="${2:-}"
+			[[ "$minutes" =~ ^[0-9]+$ && "$minutes" -gt 0 ]] || { echo "study-mode: --for needs minutes, e.g. --for 45" >&2; exit 1; }
+		fi
+		target="$cmd"
+		if [[ "$cmd" == "toggle" ]]; then
+			if is_on; then target="off"; else target="on"; fi
+		fi
+		if [[ "$target" == "on" ]]; then escalate on ${minutes:+"$minutes"}; else escalate off; fi
+		show_status
+		if is_on; then
+			notify_user "ON - distracting sites are blocked.${minutes:+ Switches off in ${minutes} min.} Reload open tabs." "appointment-soon"
+		else
+			notify_user "OFF - all sites are reachable again." "appointment-missed"
+		fi ;;
+	*) echo "study-mode: unknown command '$cmd'" >&2; usage >&2; exit 1 ;;
+esac

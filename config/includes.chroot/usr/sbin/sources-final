@@ -1,0 +1,20 @@
+#!/bin/sh
+# Student OS replacement for calamares-settings-debian's /usr/sbin/sources-final.
+# Debian's version writes only "main non-free-firmware" (+deb-src +backports). Student OS
+# keeps contrib + non-free too, so RAR support, extra drivers etc. keep working after install.
+CHROOT=$(mount | grep proc | grep calamares | awk '{print $3}' | sed -e "s#/proc##g")
+[ -n "$CHROOT" ] || { echo "sources-final: Calamares target not found" >&2; exit 1; }
+RELEASE="trixie"
+
+# remove any other source definitions that would be duplicates
+rm -f "$CHROOT/etc/apt/sources.list.d/base.list" \
+      "$CHROOT/etc/apt/sources.list.d/debian-live-media.list" \
+      "$CHROOT/etc/apt/sources.list.d/debian.sources"
+
+cat > "$CHROOT/etc/apt/sources.list" <<APT
+# Student OS 1.0 - Debian $RELEASE with all components (free + non-free firmware/codecs/drivers)
+deb http://deb.debian.org/debian $RELEASE main contrib non-free non-free-firmware
+deb http://deb.debian.org/debian $RELEASE-updates main contrib non-free non-free-firmware
+deb http://security.debian.org/debian-security $RELEASE-security main contrib non-free non-free-firmware
+APT
+exit 0

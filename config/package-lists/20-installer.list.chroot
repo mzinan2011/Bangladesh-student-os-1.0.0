@@ -1,0 +1,31 @@
+# Graphical installer (Linux-Mint-style: boot Live, then click "Install")
+calamares
+calamares-settings-debian
+qml-module-qtquick2
+qml-module-qtquick-window2
+
+# Needed by Calamares' partitioner and boot-loader steps
+grub-common
+grub2-common
+grub-pc-bin
+grub-efi-amd64-bin
+grub-efi-amd64-signed
+shim-signed
+efibootmgr
+os-prober
+cryptsetup
+cryptsetup-initramfs
+keyutils
+lvm2
+parted
+gdisk
+e2fsprogs
+dosfstools
+ntfs-3g
+exfatprogs
+btrfs-progs
+xfsprogs
+squashfs-tools
+
+# Tiny GTK toolkit used for the "Play while installing" mini-game palette
+yad

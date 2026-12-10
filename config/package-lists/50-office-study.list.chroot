@@ -1,0 +1,13 @@
+# Office suite with Qt integration
+libreoffice-writer
+libreoffice-calc
+libreoffice-impress
+libreoffice-qt6
+libreoffice-style-colibre
+
+# Reading, writing, notes, web
+qpdfview
+qpdfview-pdf-poppler-plugin
+featherpad
+firefox-esr
+# (QOwnNotes is not in Debian's own archive: hook 0400 installs it from its official repository)

@@ -1,0 +1,12 @@
+[Unit]
+Description=Student OS: autologin in the Live session (fallback)
+ConditionKernelCommandLine=boot=live
+After=live-config.service
+Before=sddm.service display-manager.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/lib/studentos/live-autologin
+
+[Install]
+WantedBy=multi-user.target

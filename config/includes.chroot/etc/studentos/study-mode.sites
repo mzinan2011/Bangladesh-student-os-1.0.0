@@ -1,0 +1,5 @@
+# Extra websites to block in Study Mode - one domain per line, no http://
+# Example (remove the # to activate):
+#youtube.com
+#www.youtube.com
+#netflix.com

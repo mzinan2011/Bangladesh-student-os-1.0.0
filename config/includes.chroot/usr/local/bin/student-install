@@ -1,0 +1,34 @@
+#!/bin/sh
+# "Install Student OS 1.0" launcher.
+#  1. starts the Calamares graphical installer (through Debian's wrapper, which also
+#     handles the stale /etc/fstab and root access to the screen)
+#  2. shows the mini-games palette as soon as the real installation starts
+#     (set STUDENTOS_GAMES_NOW=1 to show it immediately, STUDENTOS_NO_GAMES=1 to disable)
+watcher=""
+palette=""
+cleanup() {
+	[ -n "$watcher" ] && kill "$watcher" 2>/dev/null
+	[ -n "$palette" ] && kill "$palette" 2>/dev/null
+	pkill -u "$(id -u)" -f 'class=studentos-games' 2>/dev/null
+	return 0
+}
+trap cleanup EXIT INT TERM
+
+if [ "${STUDENTOS_NO_GAMES:-0}" != "1" ]; then
+	if [ "${STUDENTOS_GAMES_NOW:-0}" = "1" ]; then
+		student-games & palette=$!
+	else
+		(
+			# Calamares mounts the target disk at /tmp/calamares-root-XXXX when installation begins
+			while ! grep -q 'calamares-root' /proc/mounts; do sleep 2; done
+			exec student-games
+		) &
+		watcher=$!
+	fi
+fi
+
+if command -v calamares-install-debian >/dev/null 2>&1; then
+	calamares-install-debian
+else
+	sudo -E calamares
+fi

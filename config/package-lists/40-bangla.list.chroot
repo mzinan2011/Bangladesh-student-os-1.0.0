@@ -1,0 +1,17 @@
+# Bengali Unicode fonts available in Debian
+# (NOTE: there is no package called "fonts-bengali"; fonts-beng is the real metapackage)
+fonts-beng
+fonts-beng-extra
+fonts-lohit-beng-bengali
+fonts-noto-core
+fonts-noto-extra
+fonts-noto-ui-core
+
+# Input method framework + Bengali engines
+ibus
+ibus-gtk3
+ibus-gtk4
+ibus-m17n
+m17n-db
+ibus-avro
+im-config

@@ -1,0 +1,38 @@
+#!/bin/bash
+# Student OS replacement for calamares-settings-debian's /usr/sbin/bootloader-config.
+# Debian's version runs "apt-get install grub-efi-amd64|grub-pc" from a package repository on the
+# ISO. Our ISO has no such repository, so we install the matching .deb that hook 0700 stored in
+# /usr/share/studentos/offline-debs (BIOS -> grub-pc, UEFI -> grub-efi-amd64).
+CHROOT=$(mount | grep proc | grep calamares | awk '{print $3}' | sed -e "s#/proc##g")
+[ -n "$CHROOT" ] || { echo "bootloader-config: Calamares target not found" >&2; exit 1; }
+OFFLINE=/usr/share/studentos/offline-debs
+
+echo "Running Student OS bootloader-config..."
+
+# Full-disk-encryption: keep the initramfs private (cryptsetup is already in the live image)
+if [ "$(mount | grep "$CHROOT " | cut -c -16)" = "/dev/mapper/luks" ]; then
+	echo "UMASK=0077" > "$CHROOT/etc/initramfs-tools/conf.d/initramfs-permissions"
+fi
+
+if [ -d /sys/firmware/efi/efivars ]; then
+	pkg=grub-efi-amd64; echo " * UEFI firmware detected -> $pkg"
+else
+	pkg=grub-pc;        echo " * BIOS firmware detected -> $pkg"
+fi
+
+deb=$(find "$CHROOT$OFFLINE" -maxdepth 1 -name "${pkg}_*.deb" 2>/dev/null | head -n 1)
+if [ -n "$deb" ]; then
+	DEBIAN_FRONTEND=noninteractive chroot "$CHROOT" \
+		apt-get -y -o Dpkg::Options::=--force-confold install "$OFFLINE/$(basename "$deb")"
+else
+	echo " ! offline $pkg not found, trying the network"
+	DEBIAN_FRONTEND=noninteractive chroot "$CHROOT" apt-get -y install "$pkg" || true
+fi
+
+# keep the offline copies out of the installed system (saves space)
+rm -rf "${CHROOT:?}$OFFLINE"
+
+# Re-enable os-prober so Windows/other Linux systems appear in the boot menu
+sed -i "s/#GRUB_DISABLE_OS_PROBER=false/# OS_PROBER re-enabled by Student OS installer\nGRUB_DISABLE_OS_PROBER=false/g" "$CHROOT/etc/default/grub"
+chroot "$CHROOT" /usr/sbin/update-grub
+exit 0

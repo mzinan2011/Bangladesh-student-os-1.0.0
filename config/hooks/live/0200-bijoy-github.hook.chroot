@@ -1,0 +1,79 @@
+#!/bin/bash
+# ---------------------------------------------------------------------------
+# Install the Bijoy keyboard (classic ANSI + Unicode) from GitHub:
+#   https://github.com/nazdridoy/bijoyLinux
+#
+# What that repository really contains (checked while writing this hook):
+#   m17n.d/bn-bijoyClassic.mim   Bijoy layout that types ANSI text (use with SutonnyMJ)
+#   m17n.d/bn-bijoyUnicode.mim   Bijoy layout that types real Unicode Bengali
+#   ANSI fonts/SutonnyMJ/*.ttf   the MJ ANSI fonts
+#   Unicode Fonts/SutonnyOMJ.ttf Unicode version of the Sutonny font
+# They are m17n input-method maps for IBus (ibus-m17n), not an installer, so this
+# hook copies them to the system-wide m17n folder. After login they appear in IBus as
+#   m17n:bn:bijoyClassic   and   m17n:bn:bijoyUnicode
+#
+# Fonts: if YOU put SutonnyMJ files in
+#   config/includes.chroot/usr/local/share/fonts/truetype/sutonnymj/
+# those are kept. Only when that folder has no .ttf do we take the fonts from the repo.
+# ---------------------------------------------------------------------------
+set -euo pipefail
+echo "I: [studentos] Bijoy keyboard from GitHub"
+
+REPO_URL="https://github.com/nazdridoy/bijoyLinux.git"
+# Commit that was tested (Sep 2025). Set to "" to always use the newest main branch.
+PIN_COMMIT="20647fb93b8f5fc62f6dfefa1cbb90efc1f31ea4"
+
+M17N_DIR=/usr/share/m17n
+FONT_DIR=/usr/local/share/fonts/truetype/sutonnymj
+
+command -v git >/dev/null || apt-get install -y git
+
+WORK="$(mktemp -d)"
+trap 'rm -rf "$WORK"' EXIT
+
+# Sparse checkout: download only the folders we need (the repo is ~145 MB of fonts).
+git clone --quiet --depth 1 --filter=blob:none --sparse "$REPO_URL" "$WORK/bijoy" || {
+	echo "E: cannot reach GitHub ($REPO_URL). Bijoy keyboard NOT installed - failing the build on purpose." >&2
+	exit 1
+}
+cd "$WORK/bijoy"
+
+if [ -n "$PIN_COMMIT" ] && [ "$(git rev-parse HEAD)" != "$PIN_COMMIT" ]; then
+	if git fetch --quiet --depth 1 origin "$PIN_COMMIT" 2>/dev/null && git checkout --quiet "$PIN_COMMIT" 2>/dev/null; then
+		echo "I: using pinned commit $PIN_COMMIT"
+	else
+		echo "W: pinned commit not available, using $(git rev-parse HEAD)"
+	fi
+fi
+
+git sparse-checkout set "m17n.d" "ANSI fonts/SutonnyMJ" "Unicode Fonts"
+echo "I: bijoyLinux commit: $(git rev-parse HEAD)"
+
+for f in m17n.d/bn-bijoyClassic.mim m17n.d/bn-bijoyUnicode.mim; do
+	[ -s "$f" ] || { echo "E: $f missing in the downloaded repository (layout changed?)" >&2; exit 1; }
+done
+
+# 1) Keyboard maps (system-wide, picked up by ibus-m17n automatically)
+install -d "$M17N_DIR" "$M17N_DIR/icons"
+install -m 0644 m17n.d/*.mim "$M17N_DIR/"
+install -m 0644 m17n.d/icons/*.png "$M17N_DIR/icons/" 2>/dev/null || true
+
+# 2) Fonts (only if you did not supply your own SutonnyMJ)
+install -d "$FONT_DIR"
+if ls "$FONT_DIR"/*.ttf >/dev/null 2>&1; then
+	echo "I: SutonnyMJ already provided by you - keeping your files"
+else
+	install -m 0644 "ANSI fonts/SutonnyMJ/"*.ttf "$FONT_DIR/"
+	install -m 0644 "Unicode Fonts/SutonnyOMJ.ttf" "$FONT_DIR/" 2>/dev/null || true
+	echo "I: SutonnyMJ fonts installed from the Bijoy repository"
+fi
+
+# 3) Record where this came from (useful for licence checks)
+install -d /usr/share/doc/studentos
+{
+	echo "Bijoy keyboard maps + SutonnyMJ fonts were downloaded at build time from:"
+	echo "  $REPO_URL  (commit $(git rev-parse HEAD))"
+	echo "Original files: (c) Mustafa Jabbar / Ananda Computers (bijoyekushe.net.bd)."
+	echo "Check their licence before redistributing the ISO publicly."
+} > /usr/share/doc/studentos/BIJOY-SOURCES.txt
+echo "I: Bijoy install finished"

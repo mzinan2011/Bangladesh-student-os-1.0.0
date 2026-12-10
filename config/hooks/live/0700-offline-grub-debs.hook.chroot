@@ -1,0 +1,12 @@
+#!/bin/sh
+# Calamares installs the right GRUB package (BIOS: grub-pc, UEFI: grub-efi-amd64) into the new
+# system. The live system itself can't have both installed (they conflict), so we keep copies of
+# the two .deb files on the ISO and install the matching one offline (see /usr/sbin/bootloader-config).
+set -e
+echo "I: [studentos] offline GRUB packages"
+DEST=/usr/share/studentos/offline-debs
+mkdir -p "$DEST"
+cd "$DEST"
+apt-get update -qq || true
+apt-get download grub-efi-amd64 grub-pc || { echo "E: could not download grub-efi-amd64 / grub-pc" >&2; exit 1; }
+ls -l "$DEST"

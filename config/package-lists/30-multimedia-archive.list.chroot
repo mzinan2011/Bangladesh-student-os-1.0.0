@@ -1,0 +1,11 @@
+# Default media player
+vlc
+
+# Graphical archive manager (right-click Compress/Extract) + command-line 7-Zip
+lxqt-archiver
+7zip
+7zip-rar
+unzip
+zip
+# Second archive GUI: handles password-protected 7z/RAR that lxqt-archiver can't
+file-roller

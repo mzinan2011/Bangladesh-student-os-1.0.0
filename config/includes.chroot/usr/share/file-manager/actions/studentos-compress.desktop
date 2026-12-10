@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Action
+Name=Compress...
+Name[bn]=কমপ্রেস করুন...
+Icon=archive-insert
+Profiles=profile-zero;
+
+[X-Action-Profile profile-zero]
+MimeTypes=all/all;
+Exec=lxqt-archiver --add %F
+Name=Compress...

@@ -1,0 +1,16 @@
+#!/bin/sh
+# Start one mini-game detached from the palette window. Usage: launch-game <name>
+# (Debian installs games in /usr/games, which is not always in PATH)
+PATH="$PATH:/usr/games:/usr/local/games"
+case "$1" in
+	2048)    cmd=2048-qt ;;
+	mines)   cmd=gnome-mines ;;
+	cards)   cmd=sol ;;          # aisleriot's command is "sol"
+	blocks)  cmd=quadrapassel ;;
+	*)       exit 1 ;;
+esac
+if command -v "$cmd" >/dev/null 2>&1; then
+	setsid -f "$cmd" >/dev/null 2>&1
+else
+	command -v notify-send >/dev/null 2>&1 && notify-send "Mini-Games" "$cmd is not installed on this system."
+fi

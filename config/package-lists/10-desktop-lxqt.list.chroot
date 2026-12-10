@@ -1,0 +1,39 @@
+# Display server + login screen
+xorg
+x11-xserver-utils
+sddm
+
+# LXQt desktop (lxqt-core pulls panel, session, pcmanfm-qt, config tools, themes ...)
+lxqt-core
+lxqt-admin
+lxqt-about
+lxqt-sudo
+lxqt-policykit
+lxqt-powermanagement
+lxqt-notificationd
+lxqt-openssh-askpass
+pcmanfm-qt
+qterminal
+lximage-qt
+screengrab
+
+# Window manager + its Qt configuration tool
+openbox
+obconf-qt
+
+# Looks: Kvantum Qt theme engine + themes, Papirus icons
+qt-style-kvantum
+qt-style-kvantum-themes
+papirus-icon-theme
+adwaita-icon-theme
+
+# Removable drives, trash, network shares in the file manager
+gvfs
+gvfs-backends
+gvfs-fuse
+udisks2
+
+# Fonts for Latin text and emoji
+fonts-dejavu
+fonts-liberation
+fonts-noto-color-emoji

@@ -1,0 +1,15 @@
+#!/bin/sh
+# Make our scripts executable (zip files and Windows git checkouts lose the +x bit)
+# and enable the small live-only services.
+set -e
+echo "I: [studentos] permissions + services"
+
+chmod 0755 /usr/local/bin/* 2>/dev/null || true
+chmod 0755 /usr/local/lib/studentos/* 2>/dev/null || true
+chmod 0755 /usr/sbin/sources-final /usr/sbin/bootloader-config 2>/dev/null || true
+chmod 0755 /etc/skel/Desktop/*.desktop 2>/dev/null || true
+
+# Fallback so the Live session ALWAYS logs in by itself (live-config normally does it too).
+if [ -f /etc/systemd/system/studentos-live-autologin.service ]; then
+	systemctl enable studentos-live-autologin.service || true
+fi

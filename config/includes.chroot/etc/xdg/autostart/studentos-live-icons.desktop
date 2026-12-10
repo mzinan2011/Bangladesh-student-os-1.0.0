@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Student OS live desktop icons
+Exec=/usr/local/lib/studentos/live-icons
+NoDisplay=true
+OnlyShowIn=LXQt;

@@ -1,0 +1,6 @@
+#!/bin/sh
+# Fallback: make SDDM log the live user in automatically (only runs on live media).
+u=$(sed -n 's/.*username=\([^ ]*\).*/\1/p' /proc/cmdline)
+u=${u:-user}
+mkdir -p /etc/sddm.conf.d
+printf '[Autologin]\nUser=%s\nSession=lxqt\n' "$u" > /etc/sddm.conf.d/90-studentos-live-autologin.conf

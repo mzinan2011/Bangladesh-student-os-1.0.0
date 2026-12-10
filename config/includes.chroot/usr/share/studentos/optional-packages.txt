@@ -1,0 +1,34 @@
+# Student OS - optional packages (one per line; # = comment)
+# Installed one at a time by config/hooks/live/0150-optional-packages.hook.chroot.
+# If a package does not exist (or cannot be installed) the build only prints a WARNING.
+# Move a package into config/package-lists/*.list.chroot if you want a missing one to STOP the build.
+
+# --- Offline mini-games (lightweight GTK/Qt; kmines/kmahjongg pull in many KDE libraries) ---
+2048-qt
+gnome-mines
+aisleriot
+quadrapassel
+
+# --- Terminal info tool ---
+fastfetch
+
+# --- Bengali interface/spell-check extras ---
+libreoffice-l10n-bn
+firefox-esr-l10n-bn
+libreoffice-help-en-us
+hunspell-en-us
+
+# --- Study / coding extras ---
+thonny
+libreoffice-gtk3
+
+# --- Printing + Bluetooth ---
+cups
+system-config-printer
+blueman
+
+# --- More hardware firmware (names vary between Debian releases) ---
+firmware-mediatek
+firmware-sof-signed
+firmware-intel-graphics
+firmware-intel-misc

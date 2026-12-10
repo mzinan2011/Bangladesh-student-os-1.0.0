@@ -1,0 +1,51 @@
+[Default Applications]
+# Audio / video -> VLC
+audio/mpeg=vlc.desktop
+audio/mp4=vlc.desktop
+audio/x-wav=vlc.desktop
+audio/flac=vlc.desktop
+audio/ogg=vlc.desktop
+audio/x-vorbis+ogg=vlc.desktop
+audio/x-matroska=vlc.desktop
+video/mp4=vlc.desktop
+video/x-matroska=vlc.desktop
+video/webm=vlc.desktop
+video/x-msvideo=vlc.desktop
+video/quicktime=vlc.desktop
+video/mpeg=vlc.desktop
+video/x-flv=vlc.desktop
+video/3gpp=vlc.desktop
+application/ogg=vlc.desktop
+# PDF -> qpdfview
+application/pdf=qpdfview.desktop
+# Text -> FeatherPad
+text/plain=featherpad.desktop
+text/markdown=featherpad.desktop
+text/x-python=geany.desktop
+text/x-csrc=geany.desktop
+text/x-c++src=geany.desktop
+# Archives -> LXQt Archiver
+application/zip=lxqt-archiver.desktop
+application/x-7z-compressed=lxqt-archiver.desktop
+application/vnd.rar=lxqt-archiver.desktop
+application/x-rar=lxqt-archiver.desktop
+application/x-tar=lxqt-archiver.desktop
+application/x-compressed-tar=lxqt-archiver.desktop
+application/gzip=lxqt-archiver.desktop
+application/x-xz-compressed-tar=lxqt-archiver.desktop
+# Web -> Firefox ESR
+text/html=firefox-esr.desktop
+x-scheme-handler/http=firefox-esr.desktop
+x-scheme-handler/https=firefox-esr.desktop
+# Office
+application/vnd.openxmlformats-officedocument.wordprocessingml.document=libreoffice-writer.desktop
+application/msword=libreoffice-writer.desktop
+application/vnd.oasis.opendocument.text=libreoffice-writer.desktop
+application/vnd.openxmlformats-officedocument.spreadsheetml.sheet=libreoffice-calc.desktop
+application/vnd.ms-excel=libreoffice-calc.desktop
+application/vnd.openxmlformats-officedocument.presentationml.presentation=libreoffice-impress.desktop
+application/vnd.ms-powerpoint=libreoffice-impress.desktop
+# Images
+image/png=lximage-qt.desktop
+image/jpeg=lximage-qt.desktop
+image/gif=lximage-qt.desktop

@@ -1,0 +1,24 @@
+#!/bin/sh
+# Wire Calamares (graphical installer) to the Student OS branding and our offline-safe steps.
+set -e
+echo "I: [studentos] Calamares setup"
+CONF=/etc/calamares/settings.conf
+[ -f "$CONF" ] || { echo "E: $CONF not found - is calamares-settings-debian installed?" >&2; exit 1; }
+[ -f /etc/calamares/branding/studentos/branding.desc ] || { echo "E: Student OS branding folder missing" >&2; exit 1; }
+
+# 1) use our branding (name, logo, slideshow)
+sed -i -E 's/^branding:.*/branding: studentos/' "$CONF"
+
+# 2) Debian's installer expects a package repository on the ISO ("sources-media").
+#    A plain live-build ISO has none, so we drop those two steps (we replaced
+#    bootloader-config/sources-final with offline-safe versions instead).
+sed -i -E '/^[[:space:]]*-[[:space:]]+sources-media(-unmount)?[[:space:]]*$/d' "$CONF"
+
+grep -q '^branding: studentos' "$CONF" || { echo "E: could not set branding in $CONF" >&2; exit 1; }
+if grep -q 'sources-media' "$CONF"; then echo "W: sources-media still present in $CONF"; fi
+
+# 3) Make sure helper scripts are executable
+chmod 0755 /usr/sbin/sources-final /usr/sbin/bootloader-config
+
+echo "I: Calamares now uses branding 'studentos'. Sequence:"
+sed -n '/^sequence:/,/^branding:/p' "$CONF" | sed 's/^/    /'

@@ -1,0 +1,34 @@
+# Calamares branding for Student OS 1.0
+---
+componentName:   studentos
+welcomeStyleCalamares: true
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 800px,580px
+windowPlacement: center
+strings:
+    productName:         Student OS
+    shortProductName:    Student OS
+    version:             1.0
+    shortVersion:        1.0
+    versionedName:       Student OS 1.0
+    shortVersionedName:  Student OS 1.0
+    bootloaderEntryName: Student OS
+    productUrl:          https://github.com/YOUR-USERNAME/student-os
+    supportUrl:          https://github.com/YOUR-USERNAME/student-os/issues
+    knownIssuesUrl:      https://github.com/YOUR-USERNAME/student-os/issues
+    releaseNotesUrl:     https://github.com/YOUR-USERNAME/student-os/releases
+    donateUrl:           https://github.com/YOUR-USERNAME/student-os
+sidebar: widget
+navigation: widget
+images:
+    productLogo:         "studentos-logo.png"
+    productIcon:         "studentos-logo.png"
+    productWelcome:      "welcome.png"
+slideshow:               "show.qml"
+style:
+   SidebarBackground:        "#04261C"
+   SidebarText:              "#FFFFFF"
+   SidebarTextCurrent:       "#FFFFFF"
+   SidebarBackgroundCurrent: "#006A4E"
+slideshowAPI: 2

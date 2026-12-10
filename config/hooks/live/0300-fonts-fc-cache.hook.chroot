@@ -1,0 +1,12 @@
+#!/bin/sh
+# Make sure the font folders exist, then rebuild the font cache.
+set -e
+echo "I: [studentos] fonts + fc-cache"
+mkdir -p /usr/local/share/fonts/truetype/sutonnymj /usr/local/share/fonts/truetype/bengali-extra
+chmod -R a+rX /usr/local/share/fonts
+fc-cache -fv
+
+echo "I: Bengali-capable families now installed:"
+fc-list :lang=bn family | sort -u | sed 's/^/    /'
+echo "I: MJ / ANSI fonts:"
+fc-list | grep -i -E 'sutonny' | sed 's/^/    /' || echo "    (none - drop SutonnyMJ.ttf into the sutonnymj folder, see README)"

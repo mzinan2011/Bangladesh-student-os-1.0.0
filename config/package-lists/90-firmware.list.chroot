@@ -1,0 +1,10 @@
+# Non-free firmware: Wi-Fi / graphics / CPU microcode for broad hardware support
+firmware-linux
+firmware-misc-nonfree
+firmware-iwlwifi
+firmware-realtek
+firmware-atheros
+firmware-brcm80211
+firmware-amd-graphics
+intel-microcode
+amd64-microcode

@@ -1,0 +1,25 @@
+#!/bin/bash
+# Install nice-to-have packages one at a time; never fail the build for them.
+set -u
+export DEBIAN_FRONTEND=noninteractive
+LIST=/usr/share/studentos/optional-packages.txt
+echo "I: [studentos] optional packages"
+[ -f "$LIST" ] || { echo "W: $LIST missing"; exit 0; }
+
+apt-get update -qq || true
+ok=0; bad=0
+while IFS= read -r line; do
+	pkg="${line%%#*}"
+	pkg="$(echo "$pkg" | tr -d '[:space:]')"
+	[ -n "$pkg" ] || continue
+	if apt-get install -y "$pkg" >/tmp/optional-"$pkg".log 2>&1; then
+		echo "  + $pkg"; ok=$((ok+1))
+	else
+		echo "  W: optional package '$pkg' could NOT be installed (skipped). See log above/Debian package search."
+		tail -n 3 /tmp/optional-"$pkg".log | sed 's/^/      /'
+		bad=$((bad+1))
+	fi
+	rm -f /tmp/optional-"$pkg".log
+done < "$LIST"
+echo "I: optional packages: $ok installed, $bad skipped"
+exit 0

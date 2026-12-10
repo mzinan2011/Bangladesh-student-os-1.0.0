@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Mini-Games
+GenericName=Offline games
+Comment=2048, Minesweeper, Solitaire and a block puzzle - no internet needed
+Exec=student-games
+Icon=applications-games
+Terminal=false
+Categories=Game;

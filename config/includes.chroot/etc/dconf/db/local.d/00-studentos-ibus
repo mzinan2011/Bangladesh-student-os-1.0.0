@@ -1,0 +1,7 @@
+# Student OS: typing engines available out of the box
+[desktop/ibus/general]
+preload-engines=['xkb:us::eng', 'ibus-avro', 'm17n:bn:bijoyClassic', 'm17n:bn:bijoyUnicode', 'm17n:bn:unijoy', 'm17n:bn:probhat']
+engines-order=['xkb:us::eng', 'ibus-avro', 'm17n:bn:bijoyClassic', 'm17n:bn:bijoyUnicode', 'm17n:bn:unijoy', 'm17n:bn:probhat']
+
+[desktop/ibus/general/hotkey]
+triggers=['<Super>space', '<Control>space']

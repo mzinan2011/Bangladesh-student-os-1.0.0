@@ -1,0 +1,5 @@
+#!/bin/sh
+# Compile the system-wide dconf defaults (IBus engines list + hot-keys).
+set -e
+echo "I: [studentos] dconf defaults"
+dconf update

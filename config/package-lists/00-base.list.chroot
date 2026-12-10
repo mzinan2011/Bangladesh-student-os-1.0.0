@@ -1,0 +1,27 @@
+# Core system utilities
+sudo
+curl
+wget
+ca-certificates
+gnupg
+less
+nano
+zip
+unzip
+xz-utils
+rsync
+bash-completion
+usbutils
+pciutils
+locales
+tzdata
+keyboard-configuration
+console-setup
+xdg-utils
+xdg-user-dirs
+libnotify-bin
+polkitd
+pkexec
+dbus-user-session
+dconf-cli
+libglib2.0-bin
