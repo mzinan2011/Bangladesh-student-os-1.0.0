@@ -25,11 +25,12 @@ jobs:
             -print0 | xargs -0 shellcheck -S warning -x
       - name: Validate .desktop files
         run: find config -name '*.desktop' -not -path '*/file-manager/actions/*' -print0 | xargs -0 desktop-file-validate
-      - name: Validate XML (fontconfig, polkit, LibreOffice)
+      - name: Validate XML (fontconfig, polkit) and the settings hook 0020 generates
         run: |
-          xmllint --noout config/includes.chroot/etc/fonts/conf.d/*.conf \
-                          config/includes.chroot/usr/share/polkit-1/actions/*.policy \
-                          config/includes.chroot/etc/skel/.config/libreoffice/4/user/registrymodifications.xcu
+          xmllint --noout config/includes.chroot/etc/fonts/conf.d/*.conf config/includes.chroot/usr/share/polkit-1/actions/*.policy
+          SKEL="$RUNNER_TEMP/skel" sh config/hooks/live/0020-skel-defaults.hook.chroot
+          xmllint --noout "$RUNNER_TEMP/skel/.config/libreoffice/4/user/registrymodifications.xcu"
+          desktop-file-validate "$RUNNER_TEMP/skel/.config/autostart/ibus-daemon.desktop"
 
   # ---------- the real build ----------
   build:
