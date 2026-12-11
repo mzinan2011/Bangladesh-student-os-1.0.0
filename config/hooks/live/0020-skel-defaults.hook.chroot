@@ -1,0 +1,172 @@
+#!/bin/sh
+# ---------------------------------------------------------------------------
+# 0020 - default settings for every user (written into /etc/skel)
+#
+# WHY A HOOK? These are "hidden" files (names start with a dot). The GitHub web
+# uploader and some zip tools silently skip hidden files, so keeping them here as
+# plain text makes the project impossible to break that way.
+# To change the panel, theme, typing or LibreOffice defaults, edit the text below.
+# ---------------------------------------------------------------------------
+set -e
+echo "I: [studentos] default user settings (/etc/skel)"
+SKEL="${SKEL:-/etc/skel}"   # (the SKEL override is only used for testing)
+mkdir -p "$SKEL/Desktop" "$SKEL/.config/lxqt" "$SKEL/.config/pcmanfm-qt/lxqt" "$SKEL/.config/Kvantum" \
+	"$SKEL/.config/gtk-3.0" "$SKEL/.config/gtk-4.0" "$SKEL/.config/autostart" "$SKEL/.config/libreoffice/4/user"
+
+# ---- .config/lxqt/session.conf ----
+cat > "$SKEL/.config/lxqt/session.conf" <<'STUDENTOS_EOF'
+[General]
+__userfile__=true
+leave_confirmation=false
+window_manager=openbox
+
+[Environment]
+GTK_IM_MODULE=ibus
+QT_IM_MODULE=ibus
+XMODIFIERS=@im=ibus
+SAL_USE_VCLPLUGIN=qt6
+STUDENTOS_EOF
+
+# ---- .config/lxqt/lxqt.conf ----
+cat > "$SKEL/.config/lxqt/lxqt.conf" <<'STUDENTOS_EOF'
+[General]
+__userfile__=true
+icon_theme=Papirus
+theme=frost
+
+[Qt]
+style=kvantum
+STUDENTOS_EOF
+
+# ---- .config/lxqt/panel.conf ----
+cat > "$SKEL/.config/lxqt/panel.conf" <<'STUDENTOS_EOF'
+[General]
+__userfile__=true
+
+[mainmenu]
+alignment=Left
+type=mainmenu
+
+[quicklaunch]
+alignment=Left
+apps\1\desktop=/usr/share/applications/firefox-esr.desktop
+apps\2\desktop=/usr/share/applications/pcmanfm-qt.desktop
+apps\3\desktop=/usr/share/applications/libreoffice-writer.desktop
+apps\4\desktop=/usr/share/applications/qterminal.desktop
+apps\5\desktop=/usr/share/applications/study-mode.desktop
+apps\size=5
+type=quicklaunch
+
+[showdesktop]
+alignment=Left
+type=showdesktop
+
+[taskbar]
+alignment=Left
+type=taskbar
+
+[tray]
+alignment=Right
+type=tray
+
+[statusnotifier]
+alignment=Right
+type=statusnotifier
+
+[mount]
+alignment=Right
+type=mount
+
+[volume]
+alignment=Right
+type=volume
+
+[worldclock]
+alignment=Right
+type=worldclock
+
+[panel1]
+alignment=-1
+animation-duration=0
+desktop=0
+hidable=false
+iconSize=22
+lineCount=1
+lockPanel=false
+panelSize=34
+plugins=mainmenu, showdesktop, quicklaunch, taskbar, tray, statusnotifier, mount, volume, worldclock
+position=Bottom
+reserve-space=true
+visible-margin=true
+width=100
+width-percent=true
+STUDENTOS_EOF
+
+# ---- .config/Kvantum/kvantum.kvconfig ----
+cat > "$SKEL/.config/Kvantum/kvantum.kvconfig" <<'STUDENTOS_EOF'
+[General]
+theme=KvArc
+STUDENTOS_EOF
+
+# ---- .config/pcmanfm-qt/lxqt/settings.conf ----
+cat > "$SKEL/.config/pcmanfm-qt/lxqt/settings.conf" <<'STUDENTOS_EOF'
+[Behavior]
+QuickExec=true
+
+[Desktop]
+Wallpaper=/usr/share/backgrounds/studentos/student-os-wallpaper.png
+WallpaperMode=zoom
+BgColor=#04261C
+
+[System]
+Archiver=lxqt-archiver
+Terminal=qterminal
+STUDENTOS_EOF
+
+# ---- .config/gtk-3.0/settings.ini ----
+cat > "$SKEL/.config/gtk-3.0/settings.ini" <<'STUDENTOS_EOF'
+[Settings]
+gtk-theme-name=Adwaita
+gtk-icon-theme-name=Papirus
+gtk-font-name=Noto Sans 10
+gtk-application-prefer-dark-theme=0
+STUDENTOS_EOF
+
+# ---- .config/gtk-4.0/settings.ini ----
+cat > "$SKEL/.config/gtk-4.0/settings.ini" <<'STUDENTOS_EOF'
+[Settings]
+gtk-theme-name=Adwaita
+gtk-icon-theme-name=Papirus
+gtk-font-name=Noto Sans 10
+gtk-application-prefer-dark-theme=0
+STUDENTOS_EOF
+
+# ---- .config/autostart/ibus-daemon.desktop ----
+cat > "$SKEL/.config/autostart/ibus-daemon.desktop" <<'STUDENTOS_EOF'
+[Desktop Entry]
+Type=Application
+Name=IBus (Bangla typing)
+Comment=Starts the input method daemon: Avro, Unijoy, Bijoy
+Exec=ibus-daemon -d -x
+Icon=ibus
+X-GNOME-Autostart-Phase=Applications
+X-GNOME-AutoRestart=false
+STUDENTOS_EOF
+
+# ---- .config/libreoffice/4/user/registrymodifications.xcu ----
+cat > "$SKEL/.config/libreoffice/4/user/registrymodifications.xcu" <<'STUDENTOS_EOF'
+<?xml version="1.0" encoding="UTF-8"?>
+<oor:items xmlns:oor="http://openoffice.org/2001/registry" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<item oor:path="/org.openoffice.Office.Common/I18N/CTL"><prop oor:name="CTLFont" oor:op="fuse"><value>true</value></prop></item>
+<item oor:path="/org.openoffice.Office.Linguistic/General"><prop oor:name="DefaultLocale_CTL" oor:op="fuse"><value>bn-BD</value></prop></item>
+</oor:items>
+STUDENTOS_EOF
+
+# ---- .xinputrc ----
+cat > "$SKEL/.xinputrc" <<'STUDENTOS_EOF'
+# im-config: use IBus for typing Bangla in all applications
+run_im ibus
+STUDENTOS_EOF
+
+chmod -R u=rwX,go=rX "$SKEL/.config" "$SKEL/.xinputrc"
+echo "I: wrote $(find "$SKEL/.config" -type f | wc -l) settings files + .xinputrc"
