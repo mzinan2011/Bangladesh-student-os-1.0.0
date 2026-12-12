@@ -3,7 +3,7 @@
 A light Debian 13 (trixie) + LXQt live/installable system for students in Bangladesh.
 Boots straight to a usable desktop ("try it first"), then installs with the Calamares graphical installer.
 
-The full minimum requirements are:
+****The full minimum requirements are:
 
 1.Processor: 64-bit (x86-64) Intel or AMD CPU. Most Sandy Bridge Pentiums are 64-bit. To check on Windows, open Settings → System → About and look for "64-bit operating system.
 
@@ -13,7 +13,7 @@ The full minimum requirements are:
 
 4.USB stick: 8 GB or larger for the installer
 
-5.Firmware: BIOS or UEFI
+5.Firmware: BIOS or UEFI****
 
 **Highlights**: LXQt + Openbox + Kvantum + Papirus · VLC · 7-Zip + LXQt Archiver (right-click *Compress / Extract Here*) ·
 Bangla typing (Avro phonetic, Unijoy, classic Bijoy ANSI with SutonnyMJ) · LibreOffice (Qt) · qpdfview · FeatherPad · QOwnNotes · Firefox ESR ·
