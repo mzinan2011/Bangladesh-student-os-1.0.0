@@ -13,9 +13,9 @@ VERSION_CODENAME=trixie
 DEBIAN_CODENAME=trixie
 ID=studentos
 ID_LIKE=debian
-HOME_URL="https://github.com/YOUR-USERNAME/student-os"
-SUPPORT_URL="https://github.com/YOUR-USERNAME/student-os/issues"
-BUG_REPORT_URL="https://github.com/YOUR-USERNAME/student-os/issues"
+HOME_URL="https://github.com/mzinan2011/student-os-1.1"
+SUPPORT_URL="https://github.com/mzinan2011/student-os-1.1/issues"
+BUG_REPORT_URL="https://github.com/mzinan2011/student-os-1.1/issues"
 OSR
 [ -e /etc/os-release ] || ln -s ../usr/lib/os-release /etc/os-release
 
