@@ -5,15 +5,15 @@ Boots straight to a usable desktop ("try it first"), then installs with the Cala
 
 **The minimum requirements are:**
 
-**1.Processor:** 64-bit (x86-64) Intel or AMD CPU. Most Sandy Bridge Pentiums are 64-bit. To check on Windows, open Settings → System → About and look for "64-bit operating system".
+**1. Processor:** 64-bit (x86-64) Intel or AMD CPU. Most Sandy Bridge Pentiums are 64-bit. To check on Windows, open Settings → System → About and look for "64-bit operating system".
 
-**2.RAM:** 2 GB (1 GB will run,but will feel slow)
+**2. RAM:** 2 GB (1 GB will run, but it will feel slow)
 
-**3.Storage:** 15 GB free disk space (20 GB recommended)
+**3. Storage:** 15 GB free disk space (20 GB recommended)
 
-**4.USB stick:** 8 GB or larger,for the installer
+**4. USB stick:** 8 GB or larger, for the installer
 
-**5.Firmware:** BIOS or UEFI.
+**5. Firmware:** BIOS or UEFI.
 
 **Highlights**: LXQt + Openbox + Kvantum + Papirus · VLC · 7-Zip + LXQt Archiver (right-click *Compress / Extract Here*) ·
 Bangla typing (Avro phonetic, Unijoy, classic Bijoy ANSI with SutonnyMJ) · LibreOffice (Qt) · qpdfview · FeatherPad · QOwnNotes · Firefox ESR ·
@@ -29,7 +29,7 @@ Geany, Python 3, Git, build-essential · offline mini-games to play while instal
 | **Cubic** (graphical) | see `docs/CUBIC.md` | If you prefer clicking over commands |
 
 Result: `out/student-os-1.0-amd64.hybrid.iso` (+ `SHA256SUMS`). **Always test in a VM first** → `docs/TESTING.md`.
-Needs about 25 GB free disk, 4 GB RAM, internet; first build 30–90 minutes.
+Building the ISO needs about 25 GB of free disk space, 4 GB of RAM and an internet connection. The first build takes 1–2 hours.
 
 ## Folder map
 
@@ -39,7 +39,7 @@ build.sh                      one-command build: `bash build.sh` (host) or `bash
 config/package-lists/         WHAT is installed (one .list.chroot file per topic)
 config/includes.chroot/       FILES copied into the system (/etc, /usr, /etc/skel ...)
    usr/share/studentos/optional-packages.txt   nice-to-have packages (a missing one only warns)
-config/hooks/live/            SCRIPTS run inside the system while building (fonts, Bijoy, Calamares, branding ...)
+config/hooks/live/            SCRIPTS run inside the system while building (default settings, fonts, Bijoy, Calamares, branding ...)
 tools/                        make-branding-assets.py (images), apply-to-chroot.sh (Cubic helper)
 .github/workflows/            GitHub Actions: lint + build + release
 docs/                         CUBIC.md, TESTING.md
@@ -51,9 +51,9 @@ docs/                         CUBIC.md, TESTING.md
    `optional-packages.txt` (only warns).
 2. **Fonts** → drop `.ttf` files into `config/includes.chroot/usr/local/share/fonts/truetype/sutonnymj/` (SutonnyMJ)
    or `.../bengali-extra/` (SolaimanLipi, Nikosh, Kalpurush).
-3. **Look** → `config/includes.chroot/etc/skel/.config/` (panel, theme, icons) and `tools/make-branding-assets.py` (images).
+3. **Look & default settings** → edit the text inside `config/hooks/live/0020-skel-defaults.hook.chroot` (panel, theme, icons, Bangla typing, LibreOffice) and `tools/make-branding-assets.py` (images).
 4. **Blocked sites in Study Mode** → `config/includes.chroot/etc/studentos/study-mode.sites`.
-5. **Your name/URLs** → search the project for `YOUR-USERNAME` and replace it.
+5. **Your name/URLs** → the links point to `github.com/mzinan2011/student-os-1.1`. If you rename the repository, update them in `config/includes.chroot/etc/calamares/branding/studentos/branding.desc` and `config/hooks/live/0500-branding-os-release.hook.chroot`.
 
 ## Licences — please read before sharing the ISO publicly
 
