@@ -1,4 +1,4 @@
-# Student OS 1.0
+# Bangladesh student OS 1.0.0
 
 A light Debian 13 (trixie) + LXQt live/installable system for students in Bangladesh.
 Boots straight to a usable desktop ("try it first"), then installs with the Calamares graphical installer.
