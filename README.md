@@ -1,17 +1,17 @@
-# Bangladesh student OS 1.0.0
+# Bangladesh Student OS 1.0.0
 
 A light Debian 13 (trixie) + LXQt live/installable system for students in Bangladesh.
 Boots straight to a usable desktop ("try it first"), then installs with the Calamares graphical installer.
 
-**The minimum requirements are**:
+**The minimum requirements are:**
 
-**1.Processor**: 64-bit (x86-64) Intel or AMD CPU. Most Sandy Bridge Pentiums are 64-bit. To check on Windows, open Settings → System → About and look for "64-bit operating system".
+**1.Processor:** 64-bit (x86-64) Intel or AMD CPU. Most Sandy Bridge Pentiums are 64-bit. To check on Windows, open Settings → System → About and look for "64-bit operating system".
 
-**2.RAM:** 2 GB (1 GB will run but will feel slow)
+**2.RAM:** 2 GB (1 GB will run,but will feel slow)
 
 **3.Storage:** 15 GB free disk space (20 GB recommended)
 
-**4.USB stick:** 8 GB or larger for the installer
+**4.USB stick:** 8 GB or larger,for the installer
 
 **5.Firmware:** BIOS or UEFI.
 
