@@ -14,11 +14,11 @@ strings:
     versionedName:       Student OS 1.0
     shortVersionedName:  Student OS 1.0
     bootloaderEntryName: Student OS
-    productUrl:          https://github.com/YOUR-USERNAME/student-os
-    supportUrl:          https://github.com/YOUR-USERNAME/student-os/issues
-    knownIssuesUrl:      https://github.com/YOUR-USERNAME/student-os/issues
-    releaseNotesUrl:     https://github.com/YOUR-USERNAME/student-os/releases
-    donateUrl:           https://github.com/YOUR-USERNAME/student-os
+    productUrl:          https://github.com/mzinan2011/student-os-1.1
+    supportUrl:          https://github.com/mzinan2011/student-os-1.1/issues
+    knownIssuesUrl:      https://github.com/mzinan2011/student-os-1.1/issues
+    releaseNotesUrl:     https://github.com/mzinan2011/student-os-1.1/releases
+    donateUrl:           https://github.com/mzinan2011/student-os-1.1
 sidebar: widget
 navigation: widget
 images:
