@@ -13,7 +13,7 @@ Boots straight to a usable desktop ("try it first"), then installs with the Cala
 
 4.USB stick: 8 GB or larger for the installer
 
-5.Firmware: BIOS or UEFI**
+5.Firmware: BIOS or UEFI******
 
 **Highlights**: LXQt + Openbox + Kvantum + Papirus · VLC · 7-Zip + LXQt Archiver (right-click *Compress / Extract Here*) ·
 Bangla typing (Avro phonetic, Unijoy, classic Bijoy ANSI with SutonnyMJ) · LibreOffice (Qt) · qpdfview · FeatherPad · QOwnNotes · Firefox ESR ·
