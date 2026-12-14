@@ -1,6 +1,6 @@
 #!/bin/sh
 # ---------------------------------------------------------------------------
-# 0020 - default settings for every user (written into /etc/skel)
+# 0020 - default settings for every user (written into /etc/skel) - DARK MODE by default
 #
 # WHY A HOOK? These are "hidden" files (names start with a dot). The GitHub web
 # uploader and some zip tools silently skip hidden files, so keeping them here as
@@ -11,7 +11,8 @@ set -e
 echo "I: [studentos] default user settings (/etc/skel)"
 SKEL="${SKEL:-/etc/skel}"   # (the SKEL override is only used for testing)
 mkdir -p "$SKEL/Desktop" "$SKEL/.config/lxqt" "$SKEL/.config/pcmanfm-qt/lxqt" "$SKEL/.config/Kvantum" \
-	"$SKEL/.config/gtk-3.0" "$SKEL/.config/gtk-4.0" "$SKEL/.config/autostart" "$SKEL/.config/libreoffice/4/user"
+    "$SKEL/.config/gtk-3.0" "$SKEL/.config/gtk-4.0" "$SKEL/.config/autostart" "$SKEL/.config/libreoffice/4/user" \
+    "$SKEL/.config/Thonny/default"
 
 # ---- .config/lxqt/session.conf ----
 cat > "$SKEL/.config/lxqt/session.conf" <<'STUDENTOS_EOF'
@@ -31,8 +32,8 @@ STUDENTOS_EOF
 cat > "$SKEL/.config/lxqt/lxqt.conf" <<'STUDENTOS_EOF'
 [General]
 __userfile__=true
-icon_theme=Papirus
-theme=frost
+icon_theme=Papirus-Dark
+theme=dark
 
 [Qt]
 style=kvantum
@@ -45,6 +46,8 @@ __userfile__=true
 
 [mainmenu]
 alignment=Left
+ownIcon=true
+icon=/usr/share/pixmaps/studentos-logo.png
 type=mainmenu
 
 [quicklaunch]
@@ -105,7 +108,7 @@ STUDENTOS_EOF
 # ---- .config/Kvantum/kvantum.kvconfig ----
 cat > "$SKEL/.config/Kvantum/kvantum.kvconfig" <<'STUDENTOS_EOF'
 [General]
-theme=KvArc
+theme=KvArcDark
 STUDENTOS_EOF
 
 # ---- .config/pcmanfm-qt/lxqt/settings.conf ----
@@ -127,18 +130,18 @@ STUDENTOS_EOF
 cat > "$SKEL/.config/gtk-3.0/settings.ini" <<'STUDENTOS_EOF'
 [Settings]
 gtk-theme-name=Adwaita
-gtk-icon-theme-name=Papirus
+gtk-icon-theme-name=Papirus-Dark
 gtk-font-name=Noto Sans 10
-gtk-application-prefer-dark-theme=0
+gtk-application-prefer-dark-theme=1
 STUDENTOS_EOF
 
 # ---- .config/gtk-4.0/settings.ini ----
 cat > "$SKEL/.config/gtk-4.0/settings.ini" <<'STUDENTOS_EOF'
 [Settings]
 gtk-theme-name=Adwaita
-gtk-icon-theme-name=Papirus
+gtk-icon-theme-name=Papirus-Dark
 gtk-font-name=Noto Sans 10
-gtk-application-prefer-dark-theme=0
+gtk-application-prefer-dark-theme=1
 STUDENTOS_EOF
 
 # ---- .config/autostart/ibus-daemon.desktop ----
@@ -159,7 +162,15 @@ cat > "$SKEL/.config/libreoffice/4/user/registrymodifications.xcu" <<'STUDENTOS_
 <oor:items xmlns:oor="http://openoffice.org/2001/registry" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
 <item oor:path="/org.openoffice.Office.Common/I18N/CTL"><prop oor:name="CTLFont" oor:op="fuse"><value>true</value></prop></item>
 <item oor:path="/org.openoffice.Office.Linguistic/General"><prop oor:name="DefaultLocale_CTL" oor:op="fuse"><value>bn-BD</value></prop></item>
+<item oor:path="/org.openoffice.Office.Common/Appearance"><prop oor:name="ApplicationAppearance" oor:op="fuse"><value>2</value></prop></item>
 </oor:items>
+STUDENTOS_EOF
+
+# ---- .config/Thonny/default/configuration.ini (dark by default) ----
+cat > "$SKEL/.config/Thonny/default/configuration.ini" <<'STUDENTOS_EOF'
+[view]
+ui_theme = Clean Dark
+syntax_theme = Default Dark
 STUDENTOS_EOF
 
 # ---- .xinputrc ----
