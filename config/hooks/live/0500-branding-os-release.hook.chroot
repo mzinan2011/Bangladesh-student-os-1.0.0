@@ -1,29 +1,37 @@
 #!/bin/sh
-# Rename the OS: /etc/os-release, login banner, GRUB menu title.
+# Rename the OS: /etc/os-release, login banner, GRUB menu title, credits.
 set -e
 echo "I: [studentos] branding"
 
 # /etc/os-release is a symlink to /usr/lib/os-release on Debian
 cat > /usr/lib/os-release <<'OSR'
-PRETTY_NAME="Student OS 1.0"
-NAME="Student OS"
-VERSION_ID="1.0"
-VERSION="1.0 (based on Debian 13 trixie)"
+PRETTY_NAME="Bangladesh Student OS 1.0.0"
+NAME="Bangladesh Student OS"
+VERSION_ID="1.0.0"
+VERSION="1.0.0 (based on Debian 13 trixie)"
 VERSION_CODENAME=trixie
 DEBIAN_CODENAME=trixie
 ID=studentos
 ID_LIKE=debian
-HOME_URL="https://github.com/mzinan2011/student-os-1.1"
-SUPPORT_URL="https://github.com/mzinan2011/student-os-1.1/issues"
-BUG_REPORT_URL="https://github.com/mzinan2011/student-os-1.1/issues"
+HOME_URL="https://github.com/mzinan2011/Bangladesh-student-os-1.0.0"
+SUPPORT_URL="https://github.com/mzinan2011/Bangladesh-student-os-1.0.0/issues"
+BUG_REPORT_URL="https://github.com/mzinan2011/Bangladesh-student-os-1.0.0/issues"
 OSR
 [ -e /etc/os-release ] || ln -s ../usr/lib/os-release /etc/os-release
 
-printf 'Student OS 1.0 \\n \\l\n\n' > /etc/issue
-printf 'Student OS 1.0\n' > /etc/issue.net
+printf 'Bangladesh Student OS 1.0.0 \\n \\l\n\n' > /etc/issue
+printf 'Bangladesh Student OS 1.0.0\n' > /etc/issue.net
 
-# GRUB (installed system) should say "Student OS", not "Debian"
+# GRUB (installed system) should say "Bangladesh Student OS", not "Debian"
 mkdir -p /etc/default/grub.d
 cat > /etc/default/grub.d/10-studentos.cfg <<'GRB'
-GRUB_DISTRIBUTOR="Student OS"
+GRUB_DISTRIBUTOR="Bangladesh Student OS"
 GRB
+
+# Credits
+mkdir -p /usr/share/doc/studentos
+cat > /usr/share/doc/studentos/CREDITS.txt <<'CRD'
+Bangladesh Student OS 1.0.0
+Made by M.Z. Inan and Claude (AI assistant by Anthropic).
+Based on Debian GNU/Linux 13 "trixie" and many free-software projects. Thank you to all of them.
+CRD
