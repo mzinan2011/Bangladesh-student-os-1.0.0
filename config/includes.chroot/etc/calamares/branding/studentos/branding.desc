@@ -1,4 +1,4 @@
-# Calamares branding for Student OS 1.0
+# Calamares branding for Bangladesh Student OS 1.0.0
 ---
 componentName:   studentos
 welcomeStyleCalamares: true
@@ -7,18 +7,18 @@ windowExpanding: normal
 windowSize: 800px,580px
 windowPlacement: center
 strings:
-    productName:         Student OS
-    shortProductName:    Student OS
-    version:             1.0
-    shortVersion:        1.0
-    versionedName:       Student OS 1.0
-    shortVersionedName:  Student OS 1.0
-    bootloaderEntryName: Student OS
-    productUrl:          https://github.com/mzinan2011/student-os-1.1
-    supportUrl:          https://github.com/mzinan2011/student-os-1.1/issues
-    knownIssuesUrl:      https://github.com/mzinan2011/student-os-1.1/issues
-    releaseNotesUrl:     https://github.com/mzinan2011/student-os-1.1/releases
-    donateUrl:           https://github.com/mzinan2011/student-os-1.1
+    productName:         Bangladesh Student OS
+    shortProductName:    BD Student OS
+    version:             1.0.0
+    shortVersion:        1.0.0
+    versionedName:       Bangladesh Student OS 1.0.0
+    shortVersionedName:  BD Student OS 1.0.0
+    bootloaderEntryName: Bangladesh Student OS
+    productUrl:          https://github.com/mzinan2011/Bangladesh-student-os-1.0.0
+    supportUrl:          https://github.com/mzinan2011/Bangladesh-student-os-1.0.0/issues
+    knownIssuesUrl:      https://github.com/mzinan2011/Bangladesh-student-os-1.0.0/issues
+    releaseNotesUrl:     https://github.com/mzinan2011/Bangladesh-student-os-1.0.0/releases
+    donateUrl:           https://github.com/mzinan2011/Bangladesh-student-os-1.0.0
 sidebar: widget
 navigation: widget
 images:
