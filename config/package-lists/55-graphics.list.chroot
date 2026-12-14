@@ -1,0 +1,5 @@
+# Photo editing
+gimp
+
+# Python imaging library: used by hook 0030 to draw the wallpaper and installer image
+python3-pil
