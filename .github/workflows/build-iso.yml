@@ -1,4 +1,4 @@
-name: Build Student OS ISO
+name: Build Bangladesh Student OS ISO
 
 on:
   workflow_dispatch:            # "Run workflow" button on the Actions tab
@@ -59,7 +59,7 @@ jobs:
       - name: Upload ISO as a workflow artifact (kept 7 days)
         uses: actions/upload-artifact@v4
         with:
-          name: student-os-1.0-amd64-iso
+          name: bangladesh-student-os-1.0.0-amd64-iso
           path: out/*
           retention-days: 7
           compression-level: 0
@@ -81,7 +81,7 @@ jobs:
           if [ "$(stat -c %s "$iso")" -gt 2000000000 ]; then
             split -b 1900M -d "$iso" "$(basename "$iso")."
             rm "$iso"
-            echo "ISO was split. Re-join with:  cat student-os-*.iso.* > student-os.iso" > JOIN-ISO-PARTS.txt
+            echo "ISO was split. Re-join with:  cat bangladesh-student-os-*.iso.* > bangladesh-student-os.iso" > JOIN-ISO-PARTS.txt
           fi
           sha256sum -- * > SHA256SUMS.release || true
 
