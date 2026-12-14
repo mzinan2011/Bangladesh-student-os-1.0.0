@@ -1,6 +1,6 @@
 #!/bin/sh
 # ---------------------------------------------------------------------------
-# Student OS 1.0 - live-build configuration
+# Bangladesh Student OS 1.0.0 - live-build configuration
 # `lb config` (run for you by build.sh) calls this file. Change build options
 # HERE, not in config/binary, config/chroot ... (those are generated).
 # ---------------------------------------------------------------------------
@@ -14,29 +14,29 @@ MIRROR="${STUDENTOS_MIRROR:-http://deb.debian.org/debian/}"
 SQUASHFS="${STUDENTOS_SQUASHFS:-xz}"
 
 lb config noauto \
-	--mode debian \
-	--distribution trixie \
-	--architectures amd64 \
-	--archive-areas "main contrib non-free non-free-firmware" \
-	--mirror-bootstrap "${MIRROR}" \
-	--mirror-chroot "${MIRROR}" \
-	--mirror-binary "http://deb.debian.org/debian/" \
-	--security true \
-	--updates true \
-	--backports false \
-	--apt-recommends true \
-	--apt-source-archives false \
-	--debian-installer none \
-	--binary-images iso-hybrid \
-	--bootloaders "syslinux,grub-efi" \
-	--linux-flavours amd64 \
-	--linux-packages "linux-image" \
-	--memtest none \
-	--checksums sha256 \
-	--chroot-squashfs-compression-type "${SQUASHFS}" \
-	--image-name "student-os-1.0-amd64" \
-	--iso-application "Student OS 1.0" \
-	--iso-publisher "Student OS Project" \
-	--iso-volume "STUDENT_OS_1_0" \
-	--bootappend-live "boot=live components quiet username=live hostname=studentos locales=en_US.UTF-8 timezone=Asia/Dhaka keyboard-layouts=us" \
-	"${@}"
+    --mode debian \
+    --distribution trixie \
+    --architectures amd64 \
+    --archive-areas "main contrib non-free non-free-firmware" \
+    --mirror-bootstrap "${MIRROR}" \
+    --mirror-chroot "${MIRROR}" \
+    --mirror-binary "http://deb.debian.org/debian/" \
+    --security true \
+    --updates true \
+    --backports false \
+    --apt-recommends true \
+    --apt-source-archives false \
+    --debian-installer none \
+    --binary-images iso-hybrid \
+    --bootloaders "syslinux,grub-efi" \
+    --linux-flavours amd64 \
+    --linux-packages "linux-image" \
+    --memtest none \
+    --checksums sha256 \
+    --chroot-squashfs-compression-type "${SQUASHFS}" \
+    --image-name "bangladesh-student-os-1.0.0-amd64" \
+    --iso-application "Bangladesh Student OS 1.0.0" \
+    --iso-publisher "Bangladesh Student OS Project (M.Z. Inan)" \
+    --iso-volume "BD_STUDENT_OS_1_0_0" \
+    --bootappend-live "boot=live components quiet username=live hostname=bdstudentos locales=en_US.UTF-8 timezone=Asia/Dhaka keyboard-layouts=us" \
+    "${@}"
