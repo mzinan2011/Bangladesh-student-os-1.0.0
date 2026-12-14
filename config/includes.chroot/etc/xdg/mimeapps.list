@@ -21,9 +21,7 @@ application/pdf=qpdfview.desktop
 # Text -> FeatherPad
 text/plain=featherpad.desktop
 text/markdown=featherpad.desktop
-text/x-python=geany.desktop
-text/x-csrc=geany.desktop
-text/x-c++src=geany.desktop
+text/x-python=thonny.desktop
 # Archives -> LXQt Archiver
 application/zip=lxqt-archiver.desktop
 application/x-7z-compressed=lxqt-archiver.desktop
@@ -49,3 +47,4 @@ application/vnd.ms-powerpoint=libreoffice-impress.desktop
 image/png=lximage-qt.desktop
 image/jpeg=lximage-qt.desktop
 image/gif=lximage-qt.desktop
+image/x-xcf=gimp.desktop
