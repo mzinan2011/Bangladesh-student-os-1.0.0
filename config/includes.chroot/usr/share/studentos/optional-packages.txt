@@ -1,13 +1,7 @@
-# Student OS - optional packages (one per line; # = comment)
+# Bangladesh Student OS - optional packages (one per line; # = comment)
 # Installed one at a time by config/hooks/live/0150-optional-packages.hook.chroot.
 # If a package does not exist (or cannot be installed) the build only prints a WARNING.
 # Move a package into config/package-lists/*.list.chroot if you want a missing one to STOP the build.
-
-# --- Offline mini-games (lightweight GTK/Qt; kmines/kmahjongg pull in many KDE libraries) ---
-2048-qt
-gnome-mines
-aisleriot
-quadrapassel
 
 # --- Terminal info tool ---
 fastfetch
@@ -18,8 +12,7 @@ firefox-esr-l10n-bn
 libreoffice-help-en-us
 hunspell-en-us
 
-# --- Study / coding extras ---
-thonny
+# --- Study extras ---
 libreoffice-gtk3
 
 # --- Printing + Bluetooth ---
