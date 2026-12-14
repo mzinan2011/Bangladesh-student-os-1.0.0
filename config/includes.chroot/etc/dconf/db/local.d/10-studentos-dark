@@ -1,0 +1,5 @@
+# Bangladesh Student OS: dark mode by default for GTK / GNOME apps
+[org/gnome/desktop/interface]
+color-scheme='prefer-dark'
+gtk-theme='Adwaita'
+icon-theme='Papirus-Dark'
