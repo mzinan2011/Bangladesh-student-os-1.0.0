@@ -26,6 +26,3 @@ exfatprogs
 btrfs-progs
 xfsprogs
 squashfs-tools
-
-# Tiny GTK toolkit used for the "Play while installing" mini-game palette
-yad
