@@ -1,0 +1,56 @@
+#!/bin/sh
+# Draws the wallpaper ("BD Student OS 1.0.0" + credit) and the installer welcome picture.
+# Needs python3-pil (in config/package-lists/55-graphics.list.chroot).
+# Edit the texts below, push to GitHub, and rebuild to change them.
+set -e
+echo "I: [studentos] wallpaper + welcome image"
+ROOT="${ROOT:-}"      # (empty during a real build; only set when testing on another machine)
+export ROOT
+python3 - <<'PY' || echo "W: could not draw the images (is python3-pil installed?) - old images kept"
+import os
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = os.environ.get("ROOT", "")
+GREEN, DARK, RED, WHITE = (0, 106, 78), (4, 38, 28), (244, 42, 65), (255, 255, 255)
+BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+REG = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+def font(path, size):
+    try: return ImageFont.truetype(path, size)
+    except OSError: return ImageFont.load_default()
+def out(rel):
+    p = ROOT + rel
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    return p
+
+# ---------------- wallpaper 1920x1080 ----------------
+W, H = 1920, 1080
+wp = Image.new("RGB", (W, H)); px = wp.load()
+for y in range(H):
+    for x in range(W):
+        t = x / W * 0.55 + y / H * 0.45
+        px[x, y] = tuple(int(DARK[i] + (GREEN[i] - DARK[i]) * t) for i in range(3))
+ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+ImageDraw.Draw(ov).ellipse([1180, 130, 1780, 730], fill=RED + (105,))     # soft red disc (flag motif)
+wp = Image.alpha_composite(wp.convert("RGBA"), ov)
+d = ImageDraw.Draw(wp)
+d.text((140, 700), "BD Student OS 1.0.0", font=font(BOLD, 112), fill=WHITE)
+d.text((148, 850), "Bangladesh Student OS   |   Learn.  Focus.  Create.", font=font(REG, 42), fill=(207, 232, 223))
+d.text((148, 930), "Made by M.Z. Inan and Claude", font=font(REG, 30), fill=(150, 195, 180))
+wp.convert("RGB").save(out("/usr/share/backgrounds/studentos/student-os-wallpaper.png"), optimize=True)
+
+# ---------------- installer welcome picture 457x300 ----------------
+w = Image.new("RGBA", (457, 300), (0, 0, 0, 0))
+logo_path = ROOT + "/usr/share/pixmaps/studentos-logo.png"
+if os.path.exists(logo_path):
+    logo = Image.open(logo_path).convert("RGBA").resize((140, 140), Image.LANCZOS)
+    w.paste(logo, ((457 - 140) // 2, 12), logo)
+d = ImageDraw.Draw(w)
+def center(text, y, f, fill):
+    d.text(((457 - d.textlength(text, font=f)) / 2, y), text, font=f, fill=fill)
+center("Bangladesh Student OS", 164, font(BOLD, 27), GREEN)
+center("1.0.0", 202, font(BOLD, 24), RED)
+center("Light. Fast. Made for learning.", 244, font(REG, 15), (90, 110, 104))
+center("Made by M.Z. Inan and Claude", 268, font(REG, 13), (90, 110, 104))
+w.save(out("/etc/calamares/branding/studentos/welcome.png"), optimize=True)
+print("I: images written")
+PY
